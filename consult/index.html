@@ -65,9 +65,9 @@ footer{background:var(--plum);color:#eadbd5;text-align:center;font-size:13px;pad
     <h1>جراحتك التجميلية في مصر مع فريق نسائي</h1>
     <p>استشارة أونلاين، ونرتب سفرك وإقامتك وتمريضك.</p>
     <a class="wa" data-wa href="https://wa.me/201500822491"><svg aria-hidden="true"><use href="#wa"/></svg>احجزي استشارتك الآن</a>
-    <a class="ba" id="ba" href="https://www.instagram.com/dr_mariem_rabie/" target="_blank" rel="noopener">
+    <a class="ba" id="ba" href="https://wa.me/201500822491">
       <span class="ic" aria-hidden="true"><i></i><b>قبل</b><b>بعد</b><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></span>
-      <span><strong>شوفي صور حالاتنا قبل وبعد</strong><em>اضغطي هنا</em></span>
+      <span><strong>صور حالاتنا قبل وبعد تشوفينها في استشارتك</strong><em>احجزي وشوفيها</em></span>
     </a>
   </div>
   <div class="im"><img src="mariem.jpg" alt="د. مريم ربيع" width="1290" height="1040" fetchpriority="high"></div>
@@ -81,17 +81,16 @@ footer{background:var(--plum);color:#eadbd5;text-align:center;font-size:13px;pad
 <footer>العملية المناسبة ومخاطرها تتحدد بعد الاستشارة الطبية.</footer>
 <div class="bar off" id="bar"><a class="wa" data-wa href="https://wa.me/201500822491"><svg aria-hidden="true"><use href="#wa"/></svg>احجزي استشارتك الآن</a></div>
 <script>{
-/* الإعدادات: رقم واتساب، لينك صور قبل وبعد، الحسابات، وأكواد البكسل */
-const WA='201500822491', BEFORE_AFTER='https://www.instagram.com/dr_mariem_rabie/', SNAP_PIXEL='', TIKTOK_PIXEL='';
+/* الإعدادات: رقم واتساب، الحسابات، وأكواد البكسل */
+const WA='201500822491', SNAP_PIXEL='', TIKTOK_PIXEL='';
 const SOC=[['ig','انستجرام','https://www.instagram.com/dr_mariem_rabie/'],['tt','تيك توك','https://www.tiktok.com/@mariemrabie63'],['sc','سناب شات','']].filter(s=>s[2]);
 const $=i=>document.getElementById(i);
 $('soc').innerHTML=SOC.map(s=>`<a href="${s[2]}" target="_blank" rel="noopener" aria-label="${s[1]}"><svg><use href="#${s[0]}"/></svg></a>`).join('');
-$('ba').href=BEFORE_AFTER;
 const from={snapchat:'سناب شات',tiktok:'تيك توك'}[new URLSearchParams(location.search).get('utm_source')];
 const msg='السلام عليكم، أريد حجز استشارة أونلاين مع د. مريم ربيع'+(from?'\nوصلت من: '+from:'');
 const track=(snap,tik)=>{if(window.snaptr)snaptr('track',snap);if(window.ttq)ttq.track(tik)};
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;a.addEventListener('click',()=>track('SIGN_UP','Contact'))});
-$('ba').addEventListener('click',()=>track('VIEW_CONTENT','ViewContent'));
+$('ba').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg+'\nوأرغب في الاطلاع على صور الحالات قبل وبعد أثناء الاستشارة')}`;$('ba').addEventListener('click',()=>track('SIGN_UP','Contact'));
 const io=new IntersectionObserver(e=>$('bar').classList.toggle('off',e[0].isIntersecting));io.observe(document.querySelector('.t .wa'));
 /* البكسل: بيشتغل لما الكود يتحط فوق */
 const load=(u)=>{const s=document.createElement('script');s.async=1;s.src=u;document.head.append(s)};
